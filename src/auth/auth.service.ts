@@ -4,7 +4,7 @@ import { RegisterDto } from './dto/register.dto';
 
 @Injectable()
 export class AuthService {
-    private keys = new Map<string, string>();
+    private readonly keys = new Map<string, string>();
 
     register(dto: RegisterDto) {
         const apiKey = uuidv4();

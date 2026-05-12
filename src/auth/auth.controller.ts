@@ -4,13 +4,13 @@ import { RegisterDto } from './dto/register.dto';
 
 @Controller('auth')
 export class AuthController {
-  private readonly logger = new Logger(AuthController.name)
-  constructor(private readonly authService: AuthService,
-  ) { }
+  private readonly logger = new Logger(AuthController.name);
+
+  constructor(private readonly authService: AuthService) {}
 
   @Post('register')
   register(@Body() dto: RegisterDto) {
-    this.logger.log('Registrando user:', dto);
+    this.logger.log(`Registrando user: ${dto.email}`);
     return this.authService.register(dto);
   }
 }
