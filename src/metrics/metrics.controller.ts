@@ -10,7 +10,6 @@ export class MetricsController {
     const result = (totalInteractions / query.followers) * 100;
 
     return {
-      result,
       engagementRate: result,
     };
   }
@@ -20,7 +19,6 @@ export class MetricsController {
     const result = (query.cost / query.impressions) * 1000;
 
     return {
-      result,
       cpm: result,
     };
   }
